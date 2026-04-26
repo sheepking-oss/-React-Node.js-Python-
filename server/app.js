@@ -18,6 +18,7 @@ const rankingRoutes = require('./routes/ranking');
 const analysisRoutes = require('./routes/analysis');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/user');
+const homeRoutes = require('./routes/home');
 
 // 导入中间件
 const errorHandler = require('./middleware/errorHandler');
@@ -54,6 +55,7 @@ app.use('/api/ranking', rankingRoutes);
 app.use('/api/analysis', analysisRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/user', authenticateToken, userRoutes);
+app.use('/api/home', homeRoutes);
 
 // 健康检查
 app.get('/health', (req, res) => {
