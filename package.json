@@ -1,0 +1,17 @@
+{
+  "name": "gaming-platform",
+  "version": "1.0.0",
+  "description": "一个聚合玩家战绩、英雄数据和赛事资讯的综合平台",
+  "scripts": {
+    "client": "cd client && npm start",
+    "server": "cd server && npm run dev",
+    "python": "cd python-service && python app.py",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "keywords": ["gaming", "stats", "analysis"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
