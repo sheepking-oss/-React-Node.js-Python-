@@ -38,12 +38,28 @@ api.interceptors.response.use(
 // 玩家相关API
 export const playerApi = {
   // 搜索玩家
-  searchPlayer: (name, region) => 
-    api.get('/player/search', { params: { name, region } }),
+  // 支持两种搜索模式：
+  // 1. 名称搜索：searchPlayer(name, region)
+  // 2. 唯一ID搜索：searchPlayer(null, region, playerId)
+  searchPlayer: (name, region = 'cn', playerId = null) => {
+    const params = { region };
+    if (playerId) {
+      params.playerId = playerId;
+    } else if (name) {
+      params.name = name;
+    }
+    return api.get('/player/search', { params });
+  },
   
   // 获取玩家详情
-  getPlayerDetail: (playerId) => 
-    api.get(`/player/${playerId}`),
+  // 可选参数 verifyName 用于双重校验
+  getPlayerDetail: (playerId, verifyName = null) => {
+    const params = {};
+    if (verifyName) {
+      params.verifyName = verifyName;
+    }
+    return api.get(`/player/${playerId}`, { params });
+  },
   
   // 获取玩家战绩列表
   getPlayerMatches: (playerId, page = 1, limit = 20) => 
